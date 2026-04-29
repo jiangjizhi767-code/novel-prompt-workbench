@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+:root {
+  --paper-bg: #f3ede3;
+  --panel: rgba(255, 251, 245, 0.92);
+  --soft-panel: #f3eadb;
+  --soft-accent: #e6efe7;
+  --ink: #241d14;
+  --muted: #6d6458;
+  --line: rgba(92, 72, 48, 0.16);
+  --accent: #1f6c60;
+  --accent-soft: rgba(31, 108, 96, 0.14);
+  --danger: #a54532;
+  --font-display: "Iowan Old Style", "Songti SC", "SimSun", serif;
+  --font-ui: "Segoe UI Variable", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+@theme inline {
+  --font-display: var(--font-display);
+  --font-ui: var(--font-ui);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(circle at top left, rgba(31, 108, 96, 0.12), transparent 28%),
+    radial-gradient(circle at bottom right, rgba(147, 90, 54, 0.1), transparent 24%),
+    var(--paper-bg);
+  color: var(--ink);
+  font-family: var(--font-ui);
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+textarea {
+  resize: vertical;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-ui {
+  font-family: var(--font-ui);
+}
+
+.tool-button {
+  @apply inline-flex h-11 items-center justify-center rounded-2xl border border-[var(--line)] bg-white px-4 text-sm font-medium text-[var(--ink)] transition hover:border-[var(--accent)] hover:bg-[var(--soft-accent)] focus:outline-none focus:ring-4 focus:ring-[color:var(--accent-soft)];
+}
+
+.tool-button-primary {
+  @apply border-[var(--accent)] bg-[var(--accent)] text-white hover:bg-[#18574d] hover:text-white;
+}
